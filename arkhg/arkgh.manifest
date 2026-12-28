@@ -1,0 +1,3 @@
+name = "ffstd_test"
+entry = "../ffstd/code/mained.ff"
+target = "native"
