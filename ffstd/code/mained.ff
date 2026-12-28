@@ -1,0 +1,18 @@
+# System::Console;
+# System::Cycles;
+
+struct program 
+|
+
+program.main (none) >> none
+    for (int32 number in iterator(30)) 
+
+        if (number % 3 == 0) 
+            Write("Fizz");
+        | 
+
+        if (number % 5 == 0)
+            Write("Buzz")
+        |
+    |
+|

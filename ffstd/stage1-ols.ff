@@ -1,0 +1,51 @@
+class static program
+    combaine(args*) > string
+        string> full;
+
+        iterator iter = iterator(args);
+        string> _;
+        while (iter.next())
+            _ = iter.current;
+            full = full + _
+        |
+        rem _, iter
+
+        return full;
+    |    
+|   
+
+class player > init
+    string> name;
+    int32> hp;
+
+    init(string> arg.name) > none
+        this.name = arg.name
+    |
+
+    damage(int32> arg.val) > none
+        if (arg.val > 100) 
+            System.log("Too mach");
+        | else
+            this.hp = this.hp - arg.val;
+        |
+    |
+|
+
+class iterator > build
+    object[]> list; 
+    <!object> current;
+    int32 idx = 0;
+
+    build(object[]> arg.list) -> none
+        this.list = arg.list[0..];
+    |
+
+    next(none) -> boolean
+        if (this.idx >= length(this.list)) 
+            return false;
+        |
+        current = this.list[this.idx];
+        this.idx = this.idx + 1;
+        return true;
+    |
+| 

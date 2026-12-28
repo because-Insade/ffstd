@@ -1,0 +1,48 @@
+; Code on LLVM IR for file stage0.ff
+
+target datalayout = "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-pc-windows-msvc"
+
+%singleton.ptr_learn = type { i32, ptr, ptr }
+@global_ptr_learn = global %singleton.ptr_learn zeroinitializer, align 8
+
+declare dllimport ptr @GetProcessHeap()
+declare dllimport ptr @HeapAlloc(ptr, i32, i64)
+
+define ptr @ffstd_heap_alloc(i64 %size) {
+entry:
+  %heap = call ptr @GetProcessHeap()
+  %mem = call ptr @HeapAlloc(ptr %heap, i32 8, i64 %size)
+  ret ptr %mem
+}
+
+define void @ptr_learn_update() {
+entry:
+  %p_basic_int = getelementptr inbounds %singleton.ptr_learn, ptr @global_ptr_learn, i32 0, i32 0
+  
+  store i32 8080, ptr %p_basic_int, align 4
+  
+  ret void
+}
+
+define void @ptr_learn_main() {
+entry:
+  %p0 = getelementptr inbounds %singleton.ptr_learn, ptr @global_ptr_learn, i32 0, i32 0
+  store i32 9090, ptr %p0, align 4
+
+  %p1 = getelementptr inbounds %singleton.ptr_learn, ptr @global_ptr_learn, i32 0, i32 1
+  %mem = call ptr @ffstd_heap_alloc(i64 1360)
+  store ptr %mem, ptr %p1, align 8
+
+  %p2 = getelementptr inbounds %singleton.ptr_learn, ptr @global_ptr_learn, i32 0, i32 2
+  store ptr %p0, ptr %p2, align 8
+
+  call void @ptr_learn_update()
+  ret void
+}
+
+define i32 @main() {
+entry:
+  call void @ptr_learn_main()
+  ret i32 0
+}

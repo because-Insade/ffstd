@@ -1,0 +1,19 @@
+singleton ptr_learn
+    int32 basic_int = 9090;
+    ptr pointer1 = Heap.alloc(1360);
+    ptr pointer_on_basic_int = &basic_int;
+|
+
+mtd ptr_learn.update(none) >> none
+    ptr_learn.basic_int = 8080;
+|
+
+mtd ptr_learn.main(none) >> none
+    ptr_learn.update();
+|
+
+singleton program|
+
+mtd program.main(none) >> none 
+    ptr_learn.main();
+|

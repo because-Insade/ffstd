@@ -1,0 +1,56 @@
+function program.combaine(System.String.string[] args) > System.String.string
+    System.String.string full;
+
+    iterator* iter = allocate iterator;
+    iterator_build(iter, args);
+
+    System.String.string _;
+
+    while (iterator_next(iter))
+        _ = iter.current;
+        full = System.String.concat(full, _);
+    |
+
+    destroy iter;
+
+    return full;
+| 
+
+struct player
+    System.String.string name;
+    System.Number.int32 hp;
+|
+
+function player.init(player* self, System.String.string name) > none
+    self.name = name;
+|
+
+function player.damage(player* self, System.Number.int32 val) > none
+    if (val > 100)
+        System.Console.log("Too mach");
+    | else
+        self.hp = self.hp - val;
+    |
+|
+
+struct iterator
+    System.Collections.Object.object[] list;
+    <!System.Object.object> current;
+    System.Number.int32 idx;
+|
+
+function iterator.build(iterator* self, System.Object.object[] list) > none
+    self.list = list[0..];
+    self.idx = 0;
+|
+
+function iterator.next(iterator* self) -> System.BooleanAlgebra.boolean
+    if (self.idx >= System.Collections.length(self.list))
+        return System.BooleanAlgebra.false;
+    |
+
+    self.current = self.list[self.idx];
+    self.idx = self.idx + 1;
+
+    return System.BooleanAlgebra.true;
+|
