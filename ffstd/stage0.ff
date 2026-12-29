@@ -1,19 +1,80 @@
-singleton ptr_learn
-    int32 basic_int = 9090;
-    ptr pointer1 = Heap.alloc(1360);
-    ptr pointer_on_basic_int = &basic_int;
-|
-
-mtd ptr_learn.update(none) >> none
-    ptr_learn.basic_int = 8080;
-|
-
-mtd ptr_learn.main(none) >> none
-    ptr_learn.update();
-|
-
 singleton program|
 
 mtd program.main(none) >> none 
-    ptr_learn.main();
+    game();
+|
+
+/// `>> init` указывается автоматически
+struct player
+    int32> hp;
+|
+
+/// auto generated code (если кодер сам его не создал)
+/// mtd player.init(@player> this) >> none
+///     this.hp = 100;
+/// |
+
+mtd player.damage(@player> this, int32> damage) >> none
+    this.hp -= arg.damage;
+|
+
+/// auto generated code (если кодер сам его не создал)
+/// mtd player.free(@player> this) >> none
+///     this.hp = none;
+/// |
+
+/// `>> init` указывается автоматически 
+struct singleton game
+    player> Player = none;
+|
+
+mtd game.init(none) >> none
+    Player = player();
+    game.play();
+|
+
+/// auto generated code (если кодер сам его не создал)
+/// mtd game.free(none) >> none
+///     game.Player.free();
+/// |
+
+mtd game.play()
+    /// Код игры и взаимодействие с игроком
+|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+struct player
+    int32> hp;
+|
+
+/// превратит в
+
+struct player
+    int32> hp;
+|
+
+/// Ничего не делает, нету кастомных структур которые надо инициилизировать.
+/// Также кодер в праве изменить что init что free
+mtd player.init(@player> this)|
+
+mtd player.free(@player> this)
+    this.hp = none
 |

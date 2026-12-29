@@ -1,0 +1,68 @@
+singleton program|
+
+mtd program.init(none) >> none|
+mtd program.free(none) >> none|
+
+mtd program.main(none) >> none
+    inventory> bag = inventory();
+
+    item> sword = item();
+    sword.name = "Iron Sword";
+    sword.quantity = 1;
+
+    bag.add(bag, sword);
+
+    bag.remove(bag, 0);
+|
+
+struct item
+    String> name;
+    int32> quantity;
+|
+
+mtd item.init(@item this) >> none
+|
+
+mtd item.free(@item this) >> none
+    this.name = none;
+    this.quantity = none;
+|
+
+struct inventory
+    int32> capacity = 10;
+    int32> count = 0;
+    item[]> items;
+|
+
+
+mtd inventory.init(@inventory> this)
+    this.items();
+|
+
+mtd inventory.free(@inventory> this)
+    this.capacity = none;
+    this.count = none;
+    this.items.free();
+|
+
+mtd inventory.add(@inventory> this, item> value) >> bool
+    if (this.count >= this.capacity)
+        return false;
+    |
+
+    this.items.add(value);
+    this.count += 1;
+
+    return true;
+|
+
+mtd inventory.remove(@inventory> this, int32> index) >> bool
+    if (index >= this.count)
+        return false;
+    |
+
+    this.items.remove(index);
+    this.count -= 1;
+
+    return true;
+|
