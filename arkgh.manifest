@@ -1,3 +1,0 @@
-name = "ffstd_compiler"
-entry = "ffstd/code/mained.ff"
-target = "native"

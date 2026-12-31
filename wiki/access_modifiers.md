@@ -6,7 +6,7 @@
 > При создании переменной **вокруг ее типа нужно указать ее модификатор доступа** 
 
 Ниже перечислены все варианты модификаторов доступа 
-Также реализации описывают только статичиские структуры (singletone)
+Также реализации описывают только статичиские структуры (singleton)
 На данный момент для обычных структур реализация не определена
 
 # Обычная переменная (`T>`)
@@ -14,7 +14,7 @@
 
 > **Пример кода (создание в методе)**
 ``` ffstd
-singletone program|
+singleton program|
 
 mtd program.main(none) >> none
     string> SimpleText = "Hello, World!";
@@ -30,7 +30,7 @@ mtd program.update(none) >> none
 > **Пример кода (создание в структуре)**
 
 ``` ffstd
-singletone program
+singleton program
     string> SimpleText = "Hello, World!";
 |
 
@@ -51,7 +51,7 @@ mtd program.update(none) >> none
 
 > **Пример кода (создание в методе)**
 ``` ffstd
-singletone program|
+singleton program|
 
 mtd program.main(none) >> none
     <string> SimpleText = "Hello, World!";
@@ -66,7 +66,7 @@ mtd program.update(none) >> none
 В данном случае переменная **`SimpleText`** переходит в **`struct program`** (автоматически внутри компилятора)
 
 ```
-singletone program
+singleton program
     string> SimpleText = "Hello, World!";
 |
 ```
@@ -76,16 +76,19 @@ singletone program
 > **Пример кода (создание в структуре)**
 
 ```
-singletone program
+singleton program
     <string> SimpleText = "Hello, World!";
 |
 ```
  
 В данном случае переменная будет доуступна в других методах других структурах:
 ```
-singletone another_struct
+singleton another_struct|
+
+mtd another_struct.main(none) >> none
     log(program.SimpleText); // Всё отлично!
 |
+
 ```
 
 
@@ -96,14 +99,14 @@ singletone another_struct
 > **Пример кода (создание в методе)**
 
 ```
-singletone program|
+singleton program|
 
-mtd program.main(none) > none
+mtd program.main(none) >> none
     <!string> SimpleText = "Hello, World!";
     log(SimpleText); /// Всё отлично!
 |
 
-mtd program.update(none) > none
+mtd program.update(none) >> none
     log(SimpleText); /// Всё отлично!
     SimpleText = "Bye, World!"; /// Ошибка!
 |
@@ -112,21 +115,21 @@ mtd program.update(none) > none
 > **Пример кода (создание в структуре)**
 
 ```
-singletone program
+singleton program
     <!string> SimpleText = "Hello, World!";
 |
 
-mtd program.main(none) > none
+mtd program.main(none) >> none
     log(SimpleText); /// Всё отлично!
     SimpleText = "Bye, World!"; /// Всё отлично!
 |
 
-mtd program.update(none) > none
+mtd program.update(none) >> none
     log(SimpleText); /// Всё отлично!
     SimpleText = "Bye, World!"; /// Всё отлично!
 |
 
-singletone another_struct|
+singleton another_struct|
 
 mtd another_struct.main(none) >> none
     log(program.SimpleText); /// Всё отлично!
@@ -141,16 +144,16 @@ mtd another_struct.main(none) >> none
 > **Пример кода**
 
 ``` ffstd
-singletone program
+singleton program
     <!string!> SimpleText = "Hello, World!";
 |
 
-mtd program.main(none) > none
+mtd program.main(none) >> none
     log(SimpleText); /// Всё отлично!
     SimpleText = "Bye, World!"; /// Ошибка!
 |
 
-singletone another_struct|
+singleton another_struct|
 
 mtd another_struct.main(none) >> none
     log(program.SimpleText); /// Всё отлично!
